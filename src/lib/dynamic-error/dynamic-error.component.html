@@ -1,0 +1,33 @@
+<div class="form-group__invalid" *ngIf="errors">
+	<div *ngIf="safeErrors['serverError']">
+		{{ safeErrors['serverError'] }}
+	</div>
+
+	<div *ngIf="safeErrors['pattern']">
+		Неверный формат данных
+	</div>
+
+	<div *ngIf="safeErrors['min']">
+		Неверный формат данных
+	</div>
+
+	<div *ngIf="safeErrors['required']">
+		<span [ngSwitch]="fieldType">
+			<span *ngSwitchCase="FieldTypes.SELECT">Необходимо выбрать значение</span>
+			<span *ngSwitchCase="FieldTypes.TEXT">Необходимо заполнить значение</span>
+			<span *ngSwitchCase="FieldTypes.NUMBER">Необходимо заполнить значение</span>
+			<span *ngSwitchCase="FieldTypes.TEXTAREA">Необходимо заполнить значение</span>
+			<span *ngSwitchDefault>Необходимо заполнить значение</span>
+		</span>
+	</div>
+
+	<div *ngIf="safeErrors['email']">
+		Неверный формат E-mail
+	</div>
+
+	<div *ngIf="safeErrors['max']">
+		Превышено максимальное значение {{ safeErrors['max'].max }}
+	</div>
+
+	<div *ngIf="safeErrors['customError']" [innerHTML]="safeErrors['customError']"></div>
+</div>

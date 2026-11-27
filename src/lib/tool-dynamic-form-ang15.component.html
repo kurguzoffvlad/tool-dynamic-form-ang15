@@ -1,0 +1,20 @@
+<div *ngFor="let field of fields" [ngSwitch]="field.controlType"
+	 class="form__field {{field.classList ? field.classList.join(' ') : ''}}">
+	<tool-df-input-field [field]="field" [form]="form" *ngSwitchCase="'text'" [state]="state"></tool-df-input-field>
+	<tool-df-textarea-field [field]="field" [form]="form" *ngSwitchCase="'textarea'" [state]="state"></tool-df-textarea-field>
+	<tool-df-number-field [field]="field" [form]="form" *ngSwitchCase="'number'" [state]="state"></tool-df-number-field>
+	<tool-df-password-field [field]="field" [form]="form" *ngSwitchCase="'password'" [state]="state"></tool-df-password-field>
+	<tool-df-email-field [field]="field" [form]="form" *ngSwitchCase="'email'" [state]="state"></tool-df-email-field>
+	<tool-df-checkbox-field [field]="field" [form]="form" *ngSwitchCase="'checkbox'" [state]="state"></tool-df-checkbox-field>
+	<tool-df-select-field [field]="field" [form]="form" *ngSwitchCase="'select'" [state]="state"></tool-df-select-field>
+	<tool-df-radio-field [field]="field" [form]="form" *ngSwitchCase="'radio'" [state]="state"></tool-df-radio-field>
+	<tool-df-datepicker-field [field]="field" [form]="form" *ngSwitchCase="'date'" [state]="state"></tool-df-datepicker-field>
+	<tool-df-group [group]="$any(field)" [form]="form" *ngSwitchCase="'group'" [state]="state">
+		<ng-template #renderFields let-fields>
+			<tool-df [form]="form" [fields]="fields" [state]="state"></tool-df>
+		</ng-template>
+	</tool-df-group>
+	<tool-df-label [field]="field" [form]="form" *ngSwitchCase="'label'" [state]="state"></tool-df-label>
+	<tool-df-autocomplete-field [field]="field" [form]="form" *ngSwitchCase="'autocomplete'" [state]="state"></tool-df-autocomplete-field>
+	<tool-df-datetimepicker-field [field]="field" [form]="form" *ngSwitchCase="'datetimepicker'" [state]="state"></tool-df-datetimepicker-field>
+</div>
