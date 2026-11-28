@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
 import { MatSelectModule } from "@angular/material/select";
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from "@angular/material/icon";
@@ -29,7 +30,6 @@ import { DynamicTextareaFieldComponent } from './dynamic-textarea-field/dynamic-
 import { DynamicAutocompleteFieldComponent } from './dynamic-autocomplete-field/dynamic-autocomplete-field.component';
 import {
 	DynamicDatetimepickerFieldComponent,
-	DynamicDatetimepickerValueAccessorComponent
 } from './dynamic-datetimepicker-field/dynamic-datetimepicker-field.component';
 import { MatRadioModule } from "@angular/material/radio";
 
@@ -40,7 +40,6 @@ import { MatRadioModule } from "@angular/material/radio";
 		DynamicCheckboxFieldComponent,
 		DynamicDatepickerFieldComponent,
 		DynamicDatetimepickerFieldComponent,
-		DynamicDatetimepickerValueAccessorComponent,
 		DynamicEmailFieldComponent,
 		DynamicErrorComponent,
 		DynamicGroupComponent,

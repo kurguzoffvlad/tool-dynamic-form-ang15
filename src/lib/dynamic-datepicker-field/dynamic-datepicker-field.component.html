@@ -1,24 +1,17 @@
-<div [formGroup]="form" class="form-controll__date" [ngClass]="{ field_invalid: isInvalid() }">
+<div [formGroup]="form" class="datepicker-wrapper">
 	<mat-form-field appearance="fill" class="full-width">
 		<mat-label>{{ field.label }}</mat-label>
 
-		<input matInput readonly [matDatepicker]="datePicker"
-			[attr.name]="field.name"
-			(click)="datePicker.open()"
-			(focus)="datePicker.open()"
-			formControlName="{{field.fieldName}}"
-			id="{{field.fieldName}}"
-			[placeholder]="field.placeholder ?? ''">
+		<input matInput [matDatepicker]="picker"
+			   formControlName="{{field.fieldName}}"
+			   id="{{field.fieldName}}">
 
-		<mat-datepicker-toggle matIconSuffix [for]="datePicker"></mat-datepicker-toggle>
-
-		<!-- Кнопка очистки (крестик) -->
-		<button mat-icon-button matSuffix *ngIf="field.control.value" (click)="field.control.setValue(null)" type="button">
+		<!-- Кнопка очистки -->
+		<button mat-icon-button matSuffix *ngIf="field.control.value" (click)="field.control.setValue(null)" type="button" class="clear-btn">
 			<mat-icon>close</mat-icon>
 		</button>
 
-		<mat-datepicker #datePicker></mat-datepicker>
+		<mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+		<mat-datepicker #picker></mat-datepicker>
 	</mat-form-field>
-
-	<tool-df-error *ngIf="isInvalid()" [errors]="field.control.errors" [fieldType]="field.controlType"></tool-df-error>
 </div>

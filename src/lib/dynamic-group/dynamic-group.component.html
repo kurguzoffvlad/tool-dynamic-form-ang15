@@ -1,20 +1,3 @@
-<div class="form__group">
-	<span>
-		<span class="form__group-label">{{ group.label }}</span>
-
-		<label class="form-field_select" *ngIf="group.selectable">
-			<input id="check" type="checkbox" [(ngModel)]="$any(group.selectable).isFieldSelected"
-				[ngModelOptions]="{standalone: true}" (ngModelChange)="onGroupSelectChange($event)"
-			/>
-
-			<label (click)="changeFlag(true)" class="form__group_select" [class.color]="isSelected()">собственником</label>
-			/
-			<label (click)="changeFlag(false)" class="form__group_select" [class.color]="!isSelected()">доверенным лицом</label>
-
-			<span></span>
-		</label>
-	</span>
-
-	<!-- ЗАМЕНА: рендерим вложенные поля через шаблон, переданный извне -->
+<div class="group-body">
 	<ng-container *ngTemplateOutlet="renderFields; context: { $implicit: group.fields }"></ng-container>
 </div>

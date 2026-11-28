@@ -50,3 +50,10 @@ input:not(checked) + label:after {
 input:checked + label:after {
 	opacity: 1;
 }
+
+.radio-wrapper {
+	padding-top: 12px;
+	height: 100%;
+	display: flex;
+	align-items: center;
+}

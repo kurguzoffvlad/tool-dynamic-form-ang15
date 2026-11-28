@@ -23,9 +23,9 @@
 
 	<label class="form-field_select" *ngIf="field.selectable">
 		<input type="checkbox"
-			[(ngModel)]="field.selectable.isFieldSelected"
-			[ngModelOptions]="{standalone: true}"
-			(ngModelChange)="onSelectChange($event)"/>
+			   [ngModel]="field.selectable.isFieldSelected"
+			   [ngModelOptions]="{standalone: true}"
+			   (ngModelChange)="onSelectChange($event)"/>
 		<span></span>
 	</label>
 </div>

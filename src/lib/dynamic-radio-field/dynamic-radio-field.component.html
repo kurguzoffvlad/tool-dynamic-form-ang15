@@ -1,9 +1,7 @@
-<div [formGroup]="form" class="form-controll__{{field.controlType}}" [ngClass]="{ field_invalid: isInvalid() }">
-	<div>
-		<input type="radio" [attr.name]="field.name" formControlName="{{field.fieldName}}" [value]="field.value"
-			   id="{{field.name}}__{{field.value}}">
-		<label for="{{field.name}}__{{field.value}}">
-			{{ field.label }}
-		</label>
-	</div>
+<div [formGroup]="form" class="radio-wrapper">
+	<mat-radio-group formControlName="{{field.fieldName}}">
+		<mat-radio-button *ngFor="let opt of field.options" [value]="opt.value">
+			{{ opt.name }}
+		</mat-radio-button>
+	</mat-radio-group>
 </div>

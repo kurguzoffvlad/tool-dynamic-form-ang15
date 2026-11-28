@@ -1,12 +1,13 @@
-// TODO: rewrite somehow
-:host {
-  display: block;
-  height: 104px;
-  font-family: PantonBold;
+.label-container {
+	display: flex;
+	align-items: center;
+	height: 40px; /* Высота как у инпутов */
+	background-color: #F5F5F5;
+	border-bottom: 1px solid #ccc;
+	border-radius: 4px 4px 0 0;
+	padding: 0 12px;
 }
-
-span {
-  font-size: 16px;
-  line-height: 1;
-  font-family: PantonBold;
+.label-text {
+	font-size: 14px;
+	color: #333;
 }
