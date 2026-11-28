@@ -16,7 +16,7 @@
 		<input type="checkbox"
 			[(ngModel)]="$any(field.selectable).isFieldSelected"
 			[ngModelOptions]="{standalone: true}"
-			(ngModelChange)="field.selectable?.onFieldSelectChange($event)"/>
+			(ngModelChange)="onSelectChange($event)"/>
 		<span></span>
 	</label>
 </div>

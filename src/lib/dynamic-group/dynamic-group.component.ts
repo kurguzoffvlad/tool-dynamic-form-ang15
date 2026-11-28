@@ -17,11 +17,19 @@ export class DynamicGroupComponent {
 	// Получаем шаблон для рендера полей
 	@ContentChild('renderFields', { static: true }) renderFields!: TemplateRef<any>;
 
-	changeFlag(flag: boolean): void {
+	public changeFlag(flag: boolean): void {
 		if (!this.group.selectable) return;
 		this.group.selectable.isFieldSelected = flag;
 		if (this.group.selectable.onFieldSelectChange) {
 			this.group.selectable.onFieldSelectChange(flag);
 		}
+	}
+
+	public onGroupSelectChange(value: any): void {
+		this.group.selectable?.onFieldSelectChange?.(value);
+	}
+
+	public isSelected(): boolean {
+		return this.group.selectable?.isFieldSelected ?? false;
 	}
 }

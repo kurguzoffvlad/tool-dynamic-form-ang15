@@ -1,6 +1,11 @@
 import { FormControl } from '@angular/forms';
 import { FloatLabelType } from '@angular/material/form-field';
 
+export interface ISelectable {
+	isFieldSelected?: boolean;
+	onFieldSelectChange?(value: any): void;
+}
+
 export interface IFieldModel {
 	controlType: string;
 	fieldName?: string;
@@ -20,8 +25,5 @@ export interface IFieldModel {
 	fields?: any;
 	changeValid?: any;
 	show?: boolean;
-	selectable?: {
-		isFieldSelected?: boolean;
-		onFieldSelectChange?(value: any): void;
-	};
+	selectable?: ISelectable;
 }

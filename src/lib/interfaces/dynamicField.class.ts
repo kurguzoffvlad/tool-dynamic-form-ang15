@@ -14,4 +14,8 @@ export abstract class DynamicFieldClass {
 
 		return this.state.submitted && formControl.invalid && (formControl.dirty || formControl.touched);
 	}
+
+	public onSelectChange(value: any): void {
+		this.field.selectable?.onFieldSelectChange?.(value);
+	}
 }
