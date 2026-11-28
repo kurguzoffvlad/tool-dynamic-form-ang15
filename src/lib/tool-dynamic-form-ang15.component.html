@@ -1,5 +1,4 @@
-<div *ngFor="let field of fields" [ngSwitch]="field.controlType"
-	 class="form__field {{field.classList ? field.classList.join(' ') : ''}}">
+<div *ngFor="let field of fields" [ngSwitch]="field.controlType" class="form__field {{field.classList ? field.classList.join(' ') : ''}}">
 	<tool-df-input-field [field]="field" [form]="form" *ngSwitchCase="'text'" [state]="state"></tool-df-input-field>
 	<tool-df-textarea-field [field]="field" [form]="form" *ngSwitchCase="'textarea'" [state]="state"></tool-df-textarea-field>
 	<tool-df-number-field [field]="field" [form]="form" *ngSwitchCase="'number'" [state]="state"></tool-df-number-field>

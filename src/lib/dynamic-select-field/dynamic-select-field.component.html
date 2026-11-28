@@ -1,22 +1,12 @@
-<div [formGroup]="form" class="form-controll__{{field.controlType}}" [ngClass]="{ field_invalid: isInvalid() }">
-	<div class="form-group">
-		<mat-form-field>
-			<mat-select placeholder="{{field.label}}" formControlName="{{field.fieldName}}" id="{{field.fieldName}}">
-				<mat-option *ngFor=" let option of field.options;" [value]="option.value">
-					{{ option.name }}
-				</mat-option>
-			</mat-select>
-			<mat-error *ngIf="isInvalid()">
-				<tool-df-error [errors]="field.control.errors" [fieldType]="field.controlType"></tool-df-error>
-			</mat-error>
-		</mat-form-field>
-		<label class="form-field_select" *ngIf="field.selectable">
-			<input type="checkbox"
-				[(ngModel)]="$any(field.selectable).isFieldSelected"
-				[ngModelOptions]="{standalone: true}"
-				(ngModelChange)="onSelectChange($event)"/>
-			<span></span>
-		</label>
-	</div>
+<div [formGroup]="form" [ngClass]="{ field_invalid: isInvalid() }">
+	<mat-form-field appearance="fill" class="full-width">
+		<mat-label>{{ field.label }}</mat-label>
+		<mat-select formControlName="{{field.fieldName}}">
+			<mat-option *ngFor="let opt of field.options" [value]="opt.value">
+				{{ opt.name }}
+			</mat-option>
+		</mat-select>
+	</mat-form-field>
 
+	<tool-df-error *ngIf="isInvalid()" [errors]="field.control.errors" [fieldType]="field.controlType"></tool-df-error>
 </div>

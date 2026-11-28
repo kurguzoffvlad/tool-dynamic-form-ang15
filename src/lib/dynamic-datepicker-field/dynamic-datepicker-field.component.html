@@ -1,24 +1,24 @@
-<div [formGroup]="form" class="form-controll__{{field.controlType}}" [ngClass]="{ field_invalid: isInvalid() }">
-	<div class="form-group">
-		<label for="{{field.fieldName}}">{{ field.label }}</label>
+<div [formGroup]="form" class="form-controll__date" [ngClass]="{ field_invalid: isInvalid() }">
+	<mat-form-field appearance="fill" class="full-width">
+		<mat-label>{{ field.label }}</mat-label>
 
-		<input readonly [matDatepicker]="datePicker" [attr.name]="field.name" (click)="datePicker.open()"
+		<input matInput readonly [matDatepicker]="datePicker"
+			[attr.name]="field.name"
+			(click)="datePicker.open()"
 			(focus)="datePicker.open()"
-			formControlName="{{field.fieldName}}" id="{{field.fieldName}}"
-			[placeholder]="field.placeholder">
+			formControlName="{{field.fieldName}}"
+			id="{{field.fieldName}}"
+			[placeholder]="field.placeholder ?? ''">
 
-		<div class="datepicker-icon"></div>
+		<mat-datepicker-toggle matIconSuffix [for]="datePicker"></mat-datepicker-toggle>
+
+		<!-- Кнопка очистки (крестик) -->
+		<button mat-icon-button matSuffix *ngIf="field.control.value" (click)="field.control.setValue(null)" type="button">
+			<mat-icon>close</mat-icon>
+		</button>
 
 		<mat-datepicker #datePicker></mat-datepicker>
+	</mat-form-field>
 
-		<span class="dynamicForm__datepicker_open" (click)="datePicker.open()">
-			<mat-icon>today</mat-icon>
-		</span>
-
-		<span *ngIf="field.control.value" class="dynamicForm__datepicker_clear"
-			(click)="field.control.setValue('')">
-		</span>
-
-		<tool-df-error *ngIf="isInvalid()" [errors]="field.control.errors" [fieldType]="field.controlType"></tool-df-error>
-	</div>
+	<tool-df-error *ngIf="isInvalid()" [errors]="field.control.errors" [fieldType]="field.controlType"></tool-df-error>
 </div>

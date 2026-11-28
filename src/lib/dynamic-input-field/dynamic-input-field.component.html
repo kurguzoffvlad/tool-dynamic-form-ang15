@@ -1,22 +1,11 @@
-<div [formGroup]="form" class="form__field-{{field.controlType}}" [ngClass]="{ field_invalid: isInvalid() }">
-	<mat-form-field [floatLabel]="$any(field.floatLabel || 'show')">
+<div [formGroup]="form" [ngClass]="{ field_invalid: isInvalid() }">
+	<mat-form-field appearance="fill" class="full-width">
+		<mat-label>{{ field.label }}</mat-label>
 		<input matInput
-			placeholder="{{field.label}}"
-			name="{{field.name}}"
+			[type]="field.controlType"
 			formControlName="{{field.fieldName}}"
-			[maxlength]="field.maxLength ?? null"
-			autocomplete="{{field.fieldName}}"
-			id="{{field.fieldName}}">
-		<!--<mat-hint *ngIf="field.maxLength" align="end">{{field.control.value.length}} / {{field.maxLength}}</mat-hint>-->
-		<mat-error *ngIf="isInvalid()">
-			<tool-df-error [errors]="field.control.errors" [fieldType]="field.controlType"></tool-df-error>
-		</mat-error>
+			[placeholder]="field.placeholder ?? ''">
 	</mat-form-field>
-	<label class="form-field_select" *ngIf="field.selectable">
-		<input type="checkbox"
-			[(ngModel)]="$any(field.selectable).isFieldSelected"
-			[ngModelOptions]="{standalone: true}"
-			(ngModelChange)="onSelectChange($event)"/>
-		<span></span>
-	</label>
+
+	<tool-df-error *ngIf="isInvalid()" [errors]="field.control.errors" [fieldType]="field.controlType"></tool-df-error>
 </div>

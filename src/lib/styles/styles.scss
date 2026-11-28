@@ -1,0 +1,13 @@
+tool-df {
+	.mat-mdc-text-field-wrapper {
+		background-color: #F5F5F5 !important;
+		border-radius: 4px 4px 0 0 !important;
+	}
+	.mdc-line-ripple::before {
+		border-bottom-color: #ccc !important;
+	}
+	.mdc-line-ripple::after {
+		border-bottom-color: #3f51b5 !important;
+		border-bottom-width: 2px !important;
+	}
+}
