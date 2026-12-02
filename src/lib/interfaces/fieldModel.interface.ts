@@ -26,4 +26,5 @@ export interface IFieldModel {
 	changeValid?: any;
 	show?: boolean;
 	selectable?: ISelectable;
+	onClick?: (event: MouseEvent) => void;
 }

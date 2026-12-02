@@ -1,4 +1,4 @@
-<div class="form-group__invalid" *ngIf="errors">
+<div class="form-group__invalid" *ngIf="safeErrors">
 	<div *ngIf="safeErrors['serverError']">
 		{{ safeErrors['serverError'] }}
 	</div>

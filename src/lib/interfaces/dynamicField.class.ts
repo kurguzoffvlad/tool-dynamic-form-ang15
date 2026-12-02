@@ -12,7 +12,8 @@ export abstract class DynamicFieldClass {
 	public isInvalid(): boolean {
 		const formControl = this.field.control;
 
-		return this.state.submitted && formControl.invalid && (formControl.dirty || formControl.touched);
+		return (this.state.submitted || formControl.touched || formControl.dirty) && formControl.invalid;
+		// return this.state.submitted && formControl.invalid && (formControl.dirty || formControl.touched);
 	}
 
 	public onSelectChange(value: any): void {

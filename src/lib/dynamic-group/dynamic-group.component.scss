@@ -1,9 +1,30 @@
-.group-body {
-	width: 100% !important;
+:host {
+	display: block;
+	width: 100%;
+	margin-bottom: 10px;
 
-	::ng-deep dynamic-form-mat .form__field {
+	.group-body {
 		width: 100% !important;
-		max-width: 100% !important;
-		flex: 0 0 100% !important;
+
+		/* Заставляем dynamic-form-mat быть flex-контейнером */
+		::ng-deep dynamic-form-mat {
+			display: flex !important;
+			flex-direction: row !important;
+			gap: 8px !important;
+			width: 100% !important;
+
+			/* Обертка поля */
+			.form__field {
+				flex: 1 1 0 !important;
+				width: 0 !important; /* Важно: 0, чтобы flex сработал корректно */
+				max-width: none !important;
+				margin: 0 !important;
+			}
+
+			button[mat-raised-button] {
+				width: 100% !important;
+				margin: 0 !important;
+			}
+		}
 	}
 }

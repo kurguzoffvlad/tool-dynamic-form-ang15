@@ -32,6 +32,8 @@ import {
 	DynamicDatetimepickerFieldComponent,
 } from './dynamic-datetimepicker-field/dynamic-datetimepicker-field.component';
 import { MatRadioModule } from "@angular/material/radio";
+import { DynamicFormMatButtonFieldComponent } from './dynamic-form-mat-button-field/dynamic-form-mat-button-field.component';
+import { NumberFormatterDirective } from "./Directives/number-formatter.directive";
 
 @NgModule({
 	declarations: [
@@ -49,7 +51,9 @@ import { MatRadioModule } from "@angular/material/radio";
 		DynamicPasswordFieldComponent,
 		DynamicRadioFieldComponent,
 		DynamicSelectFieldComponent,
-		DynamicTextareaFieldComponent
+		DynamicTextareaFieldComponent,
+		DynamicFormMatButtonFieldComponent,
+		NumberFormatterDirective,
 	],
 	imports: [
 		CommonModule,             // Обязательно (включает NgClass, NgIf, NgFor)
@@ -67,6 +71,7 @@ import { MatRadioModule } from "@angular/material/radio";
 	],
 	exports: [
 		ToolDynamicFormAng15Component,
+		NumberFormatterDirective,
 	],
 	providers: [
 		{ provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE] },
