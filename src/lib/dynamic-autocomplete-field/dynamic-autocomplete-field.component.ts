@@ -6,7 +6,7 @@ import { startWith, map } from 'rxjs/operators';
 import { DynamicFieldClass } from '../interfaces/dynamicField.class';
 
 @Component({
-	selector: 'tool-df-autocomplete-field',
+	selector: 'dynamic-form-mat-autocomplete-field',
 	templateUrl: './dynamic-autocomplete-field.component.html',
 	styleUrls: [ './dynamic-autocomplete-field.component.scss' ],
 	inputs: ['field', 'form', 'state']

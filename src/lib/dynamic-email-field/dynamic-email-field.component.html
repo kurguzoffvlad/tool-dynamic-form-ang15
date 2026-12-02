@@ -3,5 +3,5 @@
 		<mat-label>{{ field.label }}</mat-label>
 		<input matInput type="email" formControlName="{{field.fieldName}}" [placeholder]="field.placeholder ?? ''">
 	</mat-form-field>
-	<tool-df-error *ngIf="isInvalid()" [errors]="field.control.errors" [fieldType]="field.controlType"></tool-df-error>
+	<dynamic-form-mat-error *ngIf="isInvalid()" [errors]="field.control.errors" [fieldType]="field.controlType"></dynamic-form-mat-error>
 </div>

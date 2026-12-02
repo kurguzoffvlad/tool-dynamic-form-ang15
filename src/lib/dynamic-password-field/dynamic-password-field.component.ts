@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { DynamicFieldClass } from '../interfaces/dynamicField.class';
 
 @Component({
-	selector: 'tool-df-password-field',
+	selector: 'dynamic-form-mat-password-field',
 	templateUrl: './dynamic-password-field.component.html',
 	styleUrls: [ './dynamic-password-field.component.scss' ],
 	inputs: ['field', 'form', 'state']

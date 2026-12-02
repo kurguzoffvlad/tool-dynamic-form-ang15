@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { DynamicFieldClass } from '../interfaces/dynamicField.class';
 
 @Component({
-	selector: 'tool-df-datetimepicker-field',
+	selector: 'dynamic-form-mat-datetimepicker-field',
 	templateUrl: './dynamic-datetimepicker-field.component.html',
 	styleUrls: [ './dynamic-datetimepicker-field.component.scss' ],
 	inputs: ['field', 'form', 'state']

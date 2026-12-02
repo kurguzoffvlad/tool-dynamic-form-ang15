@@ -5,7 +5,7 @@ import type { IGroupFieldModel } from "../interfaces/groupFieldModel.interface";
 import type { FormState } from "../interfaces/formState.interface";
 
 @Component({
-	selector: 'tool-df-group',
+	selector: 'dynamic-form-mat-group',
 	templateUrl: './dynamic-group.component.html',
 	styleUrls: ['./dynamic-group.component.scss']
 })

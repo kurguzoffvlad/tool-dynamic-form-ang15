@@ -1,16 +1,16 @@
-tool-df {
-	.form__field {
-		/* ... ваши стили flex ... */
-
-		/* Принудительно растягиваем датапикеры на всю ширину ячейки */
-		tool-df-datepicker-field,
-		tool-df-datetimepicker-field {
-			width: 100% !important;
-			display: block !important;
-		}
-
-		mat-form-field {
-			width: 100% !important;
-		}
-	}
-}
+//dynamic-form-mat {
+//	.form__field {
+//		/* ... ваши стили flex ... */
+//
+//		/* Принудительно растягиваем датапикеры на всю ширину ячейки */
+//		tool-df-datepicker-field,
+//		tool-df-datetimepicker-field {
+//			width: 100% !important;
+//			display: block !important;
+//		}
+//
+//		mat-form-field {
+//			width: 100% !important;
+//		}
+//	}
+//}

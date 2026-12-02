@@ -8,5 +8,5 @@
 		</mat-select>
 	</mat-form-field>
 
-	<tool-df-error *ngIf="isInvalid()" [errors]="field.control.errors" [fieldType]="field.controlType"></tool-df-error>
+	<dynamic-form-mat-error *ngIf="isInvalid()" [errors]="field.control.errors" [fieldType]="field.controlType"></dynamic-form-mat-error>
 </div>

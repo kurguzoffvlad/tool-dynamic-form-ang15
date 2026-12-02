@@ -3,7 +3,7 @@ import { ValidationErrors } from '@angular/forms';
 import { FieldTypes } from '../consts/FieldTypes.enum';
 
 @Component({
-	selector: 'tool-df-error',
+	selector: 'dynamic-form-mat-error',
 	templateUrl: './dynamic-error.component.html',
 	styleUrls: ['./dynamic-error.component.scss']
 })

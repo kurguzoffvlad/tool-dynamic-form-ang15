@@ -2,51 +2,51 @@
 
 /* Общие стили для всех форм */
 
-tool-df .form-group, .form__field-text, .form__field-number {
+dynamic-form-mat .form-group, .form__field-text, .form__field-number {
 	cursor: default;
 	position: relative;
 }
 
-tool-df .mat-form-field {
+dynamic-form-mat .mat-form-field {
 	width: 100%;
 	margin-bottom: 8px;
 }
 
-tool-df .mat-form-field-underline {
+dynamic-form-mat .mat-form-field-underline {
 	background-color: $greyBorderLight !important;
 }
 
-tool-df .mat-form-field-ripple {
+dynamic-form-mat .mat-form-field-ripple {
 	background-color: $black;
 }
 
-tool-df .mat-form-field.mat-focused.mat-primary .mat-select-arrow {
+dynamic-form-mat .mat-form-field.mat-focused.mat-primary .mat-select-arrow {
 	color: $black;
 }
 
-tool-df .mat-input-element {
+dynamic-form-mat .mat-input-element {
 	caret-color: $black;
 	font-size: 14px !important;
 	line-height: 16px !important;
 	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
-tool-df .form-field_select {
+dynamic-form-mat .form-field_select {
 	position: absolute;
 	top: 50%;
 	right: 0;
 	margin-top: -16px;
 }
 
-tool-df .mat-focused .mat-form-field-label {
+dynamic-form-mat .mat-focused .mat-form-field-label {
 	color: $grey;
 }
 
-tool-df .mat-form-field-invalid .mat-form-field-label {
+dynamic-form-mat .mat-form-field-invalid .mat-form-field-label {
 	color: $grey;
 }
 
-tool-df .mat-form-field-disabled .mat-input-wrapper {
+dynamic-form-mat .mat-form-field-disabled .mat-input-wrapper {
 	cursor: default;
 }
 

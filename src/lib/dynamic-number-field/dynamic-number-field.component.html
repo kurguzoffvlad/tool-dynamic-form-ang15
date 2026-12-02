@@ -8,7 +8,7 @@
 			[maxlength]="field.maxLength ?? null"
 			id="{{field.fieldName}}">
 		<mat-error *ngIf="isInvalid()">
-			<tool-df-error [errors]="field.control.errors" [fieldType]="field.controlType"></tool-df-error>
+			<dynamic-form-mat-error [errors]="field.control.errors" [fieldType]="field.controlType"></dynamic-form-mat-error>
 		</mat-error>
 	</mat-form-field>
 

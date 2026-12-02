@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { DynamicFieldClass } from '../interfaces/dynamicField.class';
 
 @Component({
-  selector: 'tool-df-label',
+  selector: 'dynamic-form-mat-label',
   templateUrl: './dynamic-label.component.html',
   styleUrls: ['./dynamic-label.component.scss'],
 	inputs: ['field', 'form', 'state']

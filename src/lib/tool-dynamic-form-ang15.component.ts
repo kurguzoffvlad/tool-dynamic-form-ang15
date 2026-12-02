@@ -1,11 +1,11 @@
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
 import type { IFieldModel } from "./interfaces/fieldModel.interface";
 import type { FormState } from "./interfaces/formState.interface";
 
 @Component({
-	selector: 'tool-df',
+	selector: 'dynamic-form-mat',
 	templateUrl: './tool-dynamic-form-ang15.component.html',
 	styleUrls: ['./tool-dynamic-form-ang15.component.scss'],
 })
