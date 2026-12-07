@@ -11,5 +11,7 @@ export * from './lib/interfaces/fieldModel.interface';
 export * from './lib/interfaces/groupFieldModel.interface'; // (обратите внимание на опечатку в слове interface в имени файла)
 export * from './lib/interfaces/formState.interface';
 
+export * from './lib/Directives/number-formatter.directive';
+
 // 3. Константы и перечисления (Enums)
 export * from './lib/consts/FieldTypes.enum';
