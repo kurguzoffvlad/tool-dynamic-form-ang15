@@ -1,5 +1,7 @@
-<div [formGroup]="form" class="form__field-{{field.controlType}}" [ngClass]="{ field_invalid: isInvalid() }">
+<div [formGroup]="form" [ngClass]="{ field_invalid: isInvalid() }">
 	<mat-form-field [floatLabel]="$any(field.floatLabel || 'show')">
+		<mat-label>{{ field.label }}</mat-label>
+
 		<input ccNumberFormatter
 			matInput type="text"
 			placeholder="{{field.label}}"
@@ -7,16 +9,7 @@
 			formControlName="{{field.fieldName}}"
 			[maxlength]="field.maxLength ?? null"
 			id="{{field.fieldName}}">
-		<mat-error *ngIf="isInvalid()">
-			<dynamic-form-mat-error [errors]="field.control.errors" [fieldType]="field.controlType"></dynamic-form-mat-error>
-		</mat-error>
 	</mat-form-field>
 
-	<label class="form-field_select" *ngIf="field.selectable">
-		<input type="checkbox"
-			[(ngModel)]="$any(field.selectable).isFieldSelected"
-			[ngModelOptions]="{standalone: true}"
-			(ngModelChange)="onSelectChange($event)"/>
-		<span></span>
-	</label>
+	<dynamic-form-mat-error *ngIf="isInvalid()" [errors]="field.control.errors" [fieldType]="field.controlType"></dynamic-form-mat-error>
 </div>
