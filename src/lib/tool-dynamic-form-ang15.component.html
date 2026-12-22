@@ -4,8 +4,8 @@
 	class="form__field {{field.classList ? field.classList.join(' ') : ''}}"
 >
 	<dynamic-form-mat-group [group]="$any(field)" [form]="form" *ngSwitchCase="'group'" [state]="state">
-		<ng-template #renderFields let-fields>
-			<dynamic-form-mat [form]="form" [fields]="fields" [state]="state"></dynamic-form-mat>
+		<ng-template #renderFields let-fields let-f="form">
+			<dynamic-form-mat [form]="f" [fields]="fields" [state]="state"></dynamic-form-mat>
 		</ng-template>
 	</dynamic-form-mat-group>
 	<dynamic-form-mat-input-field [field]="field" [form]="form" *ngSwitchCase="'text'" [state]="state"></dynamic-form-mat-input-field>

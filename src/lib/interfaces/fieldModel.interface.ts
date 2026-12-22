@@ -22,7 +22,7 @@ export interface IFieldModel {
 	min?: number;
 	placeholder?: string;
 	floatLabel?: FloatLabelType;
-	fields?: any;
+	fields?: Array<IFieldModel>;
 	changeValid?: any;
 	show?: boolean;
 	selectable?: ISelectable;

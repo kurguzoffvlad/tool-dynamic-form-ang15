@@ -1,3 +1,12 @@
-<div class="group-body">
-	<ng-container *ngTemplateOutlet="renderFields; context: { $implicit: group.fields }"></ng-container>
+<div class="group-body" [formGroup]="form">
+	<ng-container *ngIf="group.fieldName; else noNameTpl">
+		<div [formGroupName]="group.fieldName">
+			<ng-container *ngTemplateOutlet="renderFields; context: { $implicit: group.fields, form: form.get(group.fieldName) }"></ng-container>
+		</div>
+	</ng-container>
 </div>
+<ng-template #noNameTpl>
+	<div class="group-body" [formGroup]="form">
+		<ng-container *ngTemplateOutlet="renderFields; context: { $implicit: group.fields, form: form }"></ng-container>
+	</div>
+</ng-template>
