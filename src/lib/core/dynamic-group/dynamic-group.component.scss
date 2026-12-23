@@ -1,0 +1,19 @@
+:host {
+	display: block;
+	width: 100%;
+	margin-bottom: 10px;
+
+	.group-body ::ng-deep dynamic-form-ngz {
+		display: flex !important;
+		flex-direction: row !important;
+		gap: 8px !important;
+		width: 100% !important;
+
+		.form__field {
+			flex: 1 1 0 !important;
+			width: 0 !important;
+			max-width: none !important;
+			margin: 0 !important;
+		}
+	}
+}

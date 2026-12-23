@@ -1,0 +1,15 @@
+<div [formGroup]="form" [ngClass]="{ field_invalid: isInvalid() }">
+	<mat-form-field [floatLabel]="$any(field.floatLabel || 'show')">
+		<mat-label>{{ field.label }}</mat-label>
+
+		<input ccNumberFormatter
+			matInput type="text"
+			placeholder="{{field.label}}"
+			[attr.name]="field.name"
+			formControlName="{{field.fieldName}}"
+			[maxlength]="field.maxLength ?? null"
+			id="{{field.fieldName}}">
+	</mat-form-field>
+
+	<dynamic-form-error-all *ngIf="isInvalid()" [errors]="field.control.errors" [fieldType]="field.controlType"></dynamic-form-error-all>
+</div>

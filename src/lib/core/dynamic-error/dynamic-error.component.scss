@@ -1,0 +1,14 @@
+:host {
+	display: block;
+
+	.form-group__invalid {
+		color: #ff4d4f; // ant-error color
+		font-size: 12px;
+		line-height: 1.5;
+		margin-top: 2px;
+
+		> div {
+			line-height: 1.5;
+		}
+	}
+}

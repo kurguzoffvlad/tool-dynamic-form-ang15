@@ -1,0 +1,20 @@
+<div [formGroup]="form" class="datepicker-wrapper">
+	<mat-form-field appearance="fill" class="full-width">
+		<mat-label>{{ field.label }}</mat-label>
+
+		<input matInput [matDatepicker]="picker"
+			   formControlName="{{field.fieldName}}"
+			   id="{{field.fieldName}}">
+
+		<!-- Кнопка очистки -->
+		<button mat-icon-button matSuffix *ngIf="field.control.value" (click)="field.control.setValue(null)" type="button" class="clear-btn">
+			<mat-icon>close</mat-icon>
+		</button>
+
+		<mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+
+		<mat-datepicker #picker></mat-datepicker>
+	</mat-form-field>
+
+	<dynamic-form-error-all *ngIf="isInvalid()" [errors]="field.control.errors" [fieldType]="field.controlType"></dynamic-form-error-all>
+</div>
