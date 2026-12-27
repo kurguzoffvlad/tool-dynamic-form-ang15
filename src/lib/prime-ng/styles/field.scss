@@ -1,0 +1,63 @@
+:host {
+	display: block;
+
+	.p-field {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+	}
+
+	::ng-deep {
+		// Единый вид для всех текстовых контролов PrimeNG
+		.p-inputtext,
+		.p-inputnumber-input,
+		.p-autocomplete-input,
+		.p-password-input,
+		.p-calendar input,
+		input.p-inputtext,
+		textarea.p-inputtext {
+			width: 100%;
+			box-sizing: border-box;
+			border: 1px solid #ced4da !important;
+			border-radius: 6px !important;
+			height: 38px;
+			padding: 8px 12px;
+			font-size: 14px;
+			line-height: 1.5;
+			background: #ffffff !important;
+			color: #495057;
+			box-shadow: none !important;
+			transition: border-color 0.2s, box-shadow 0.2s;
+		}
+
+		textarea.p-inputtext,
+		textarea.p-inputtextarea {
+			height: auto;
+			min-height: 100px;
+		}
+
+		.p-inputtext:enabled:focus,
+		.p-inputnumber-input:enabled:focus,
+		.p-autocomplete-input:enabled:focus,
+		.p-password-input:enabled:focus,
+		.p-calendar input:enabled:focus,
+		input.p-inputtext:enabled:focus,
+		textarea.p-inputtext:enabled:focus {
+			border-color: #80bdff !important;
+			outline: 0 !important;
+			box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.15) !important;
+		}
+
+		.p-inputtext:enabled:hover,
+		.p-inputnumber-input:enabled:hover,
+		.p-autocomplete-input:enabled:hover,
+		.p-password-input:enabled:hover,
+		.p-calendar input:enabled:hover,
+		input.p-inputtext:enabled:hover,
+		textarea.p-inputtext:enabled:hover {
+			border-color: #80bdff !important;
+		}
+	}
+	.form__error { color: #f5222d; font-size: 12px; }
+	.required { color: #f5222d; margin-left: 2px; }
+}

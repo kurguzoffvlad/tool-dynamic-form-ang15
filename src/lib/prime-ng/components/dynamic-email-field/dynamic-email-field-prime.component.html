@@ -1,0 +1,19 @@
+<div [formGroup]="form" class="form__field-{{field.controlType}}" [ngClass]="{ field_invalid: isInvalid() }">
+	<span class="p-field p-fluid">
+		<label *ngIf="field.label" [for]="field.fieldName">
+			<span *ngIf="isRequiredPrime()" class="required">*</span>
+
+			{{ field.label }}
+		</label>
+
+		<input class="w-full p-inputtext"
+			type="email"
+			[id]="field.fieldName"
+			[formControlName]="field.fieldName ?? ''"
+			[placeholder]="field.placeholder || ''" />
+
+		<small class="form__error" *ngIf="isInvalid()">
+			<dynamic-form-error-all [errors]="field.control.errors" [fieldType]="field.controlType"></dynamic-form-error-all>
+		</small>
+	</span>
+</div>

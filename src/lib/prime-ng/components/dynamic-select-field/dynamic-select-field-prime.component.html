@@ -1,0 +1,19 @@
+<div [formGroup]="form" class="form__field-{{field.controlType}}" [ngClass]="{ field_invalid: isInvalid() }">
+	<span class="p-field p-fluid">
+		<span *ngIf="isRequiredPrime()" class="required">*</span>
+		<label *ngIf="field.label" [for]="field.fieldName">{{ field.label }}</label>
+
+		<p-dropdown
+			[inputId]="field.fieldName || ''"
+			[formControlName]="field.fieldName ?? ''"
+			[options]="field.options ?? []"
+			optionLabel="name"
+			optionValue="value"
+			[placeholder]="field.placeholder || field.label || ''">
+		</p-dropdown>
+
+		<small class="form__error" *ngIf="isInvalid()">
+			<dynamic-form-error-all [errors]="field.control.errors" [fieldType]="field.controlType"></dynamic-form-error-all>
+		</small>
+	</span>
+</div>

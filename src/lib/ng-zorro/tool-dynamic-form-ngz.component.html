@@ -1,4 +1,5 @@
-<div *ngFor="let field of fields" [ngSwitch]="field.controlType"
+<div *ngFor="let field of fields"
+	 [ngSwitch]="field.controlType"
 	 class="form__field {{field.classList ? field.classList.join(' ') : ''}}">
 
 	<dynamic-form-group-all [group]="$any(field)" [form]="form" *ngSwitchCase="'group'" [state]="state">
@@ -7,8 +8,8 @@
 		</ng-template>
 	</dynamic-form-group-all>
 
+	<dynamic-form-autocomplete-field-ngz [field]="field" [form]="form" *ngSwitchCase="'autocomplete'" [state]="state"></dynamic-form-autocomplete-field-ngz>
 	<dynamic-form-email-field-ngz [field]="field" [form]="form" *ngSwitchCase="'email'" [state]="state"></dynamic-form-email-field-ngz>
-
 	<dynamic-form-input-field-ngz [field]="field" [form]="form" *ngSwitchCase="'text'" [state]="state"></dynamic-form-input-field-ngz>
 	<dynamic-form-textarea-field-ngz [field]="field" [form]="form" *ngSwitchCase="'textarea'" [state]="state"></dynamic-form-textarea-field-ngz>
 	<dynamic-form-number-field-ngz [field]="field" [form]="form" *ngSwitchCase="'number'" [state]="state"></dynamic-form-number-field-ngz>
@@ -17,8 +18,9 @@
 	<dynamic-form-select-field-ngz [field]="field" [form]="form" *ngSwitchCase="'select'" [state]="state"></dynamic-form-select-field-ngz>
 	<dynamic-form-radio-field-ngz [field]="field" [form]="form" *ngSwitchCase="'radio'" [state]="state"></dynamic-form-radio-field-ngz>
 	<dynamic-form-label-ngz [field]="field" [form]="form" *ngSwitchCase="'label'" [state]="state"></dynamic-form-label-ngz>
-	<dynamic-form-autocomplete-field-ngz [field]="field" [form]="form" *ngSwitchCase="'autocomplete'" [state]="state"></dynamic-form-autocomplete-field-ngz>
+
 	<dynamic-form-datepicker-field-ngz [field]="field" [form]="form" *ngSwitchCase="'date'" [state]="state"></dynamic-form-datepicker-field-ngz>
 	<dynamic-form-datetimepicker-field-ngz [field]="field" [form]="form" *ngSwitchCase="'datetimepicker'" [state]="state"></dynamic-form-datetimepicker-field-ngz>
+
 	<dynamic-form-button-field-ngz [field]="field" [form]="form" *ngSwitchCase="'button'" [state]="state"></dynamic-form-button-field-ngz>
 </div>

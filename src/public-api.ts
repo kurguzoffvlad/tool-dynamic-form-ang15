@@ -5,6 +5,7 @@
 // 1. Главный компонент и модуль (уже есть)
 export * from './lib/material/tool-dynamic-form-ang15.component';
 export * from './lib/ng-zorro/tool-dynamic-form-ngz.component';
+export * from './lib/prime-ng/tool-dynamic-form-prime.component';
 
 export * from './lib/tool-dynamic-form-ang15.module';
 

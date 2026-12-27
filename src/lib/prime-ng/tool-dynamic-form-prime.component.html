@@ -1,0 +1,26 @@
+<div *ngFor="let field of fields"
+	 [ngSwitch]="field.controlType"
+	 class="form__field {{field.classList ? field.classList.join(' ') : ''}}">
+
+	<dynamic-form-group-all [group]="$any(field)" [form]="form" *ngSwitchCase="'group'" [state]="state">
+		<ng-template #renderFields let-fields let-f="form">
+			<dynamic-form-prime [form]="f" [fields]="fields" [state]="state"></dynamic-form-prime>
+		</ng-template>
+	</dynamic-form-group-all>
+
+	<dynamic-form-autocomplete-field-prime [field]="field" [form]="form" *ngSwitchCase="'autocomplete'" [state]="state"> </dynamic-form-autocomplete-field-prime>
+	<dynamic-form-email-field-prime [field]="field" [form]="form" *ngSwitchCase="'email'" [state]="state"></dynamic-form-email-field-prime>
+	<dynamic-form-input-field-prime [field]="field" [form]="form" *ngSwitchCase="'text'" [state]="state"></dynamic-form-input-field-prime>
+	<dynamic-form-textarea-field-prime [field]="field" [form]="form" *ngSwitchCase="'textarea'" [state]="state"></dynamic-form-textarea-field-prime>
+	<dynamic-form-number-field-prime [field]="field" [form]="form" *ngSwitchCase="'number'" [state]="state"></dynamic-form-number-field-prime>
+	<dynamic-form-password-field-prime [field]="field" [form]="form" *ngSwitchCase="'password'" [state]="state"></dynamic-form-password-field-prime>
+	<dynamic-form-checkbox-field-prime [field]="field" [form]="form" *ngSwitchCase="'checkbox'" [state]="state"></dynamic-form-checkbox-field-prime>
+	<dynamic-form-select-field-prime [field]="field" [form]="form" *ngSwitchCase="'select'" [state]="state"></dynamic-form-select-field-prime>
+	<dynamic-form-radio-field-prime [field]="field" [form]="form" *ngSwitchCase="'radio'" [state]="state"></dynamic-form-radio-field-prime>
+	<dynamic-form-label-prime [field]="field" [form]="form" *ngSwitchCase="'label'" [state]="state"></dynamic-form-label-prime>
+
+	<dynamic-form-datepicker-field-prime [field]="field" [form]="form" *ngSwitchCase="'date'" [state]="state"></dynamic-form-datepicker-field-prime>
+	<dynamic-form-datetimepicker-field-prime [field]="field" [form]="form" *ngSwitchCase="'datetimepicker'" [state]="state"></dynamic-form-datetimepicker-field-prime>
+
+	<dynamic-form-button-field-prime [field]="field" [form]="form" *ngSwitchCase="'button'" [state]="state"></dynamic-form-button-field-prime>
+</div>

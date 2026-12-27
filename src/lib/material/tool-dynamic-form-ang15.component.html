@@ -1,5 +1,4 @@
-<div *ngFor="
-	let field of fields"
+<div *ngFor="let field of fields"
 	[ngSwitch]="field.controlType"
 	class="form__field {{field.classList ? field.classList.join(' ') : ''}}"
 >
@@ -9,6 +8,7 @@
 		</ng-template>
 	</dynamic-form-group-all>
 
+	<dynamic-form-mat-autocomplete-field [field]="field" [form]="form" *ngSwitchCase="'autocomplete'" [state]="state"></dynamic-form-mat-autocomplete-field>
 	<dynamic-form-mat-input-field [field]="field" [form]="form" *ngSwitchCase="'text'" [state]="state"></dynamic-form-mat-input-field>
 	<dynamic-form-mat-textarea-field [field]="field" [form]="form" *ngSwitchCase="'textarea'" [state]="state"></dynamic-form-mat-textarea-field>
 	<dynamic-form-mat-number-field [field]="field" [form]="form" *ngSwitchCase="'number'" [state]="state"></dynamic-form-mat-number-field>
@@ -18,7 +18,6 @@
 	<dynamic-form-mat-select-field [field]="field" [form]="form" *ngSwitchCase="'select'" [state]="state"></dynamic-form-mat-select-field>
 	<dynamic-form-mat-radio-field [field]="field" [form]="form" *ngSwitchCase="'radio'" [state]="state"></dynamic-form-mat-radio-field>
 	<dynamic-form-mat-label [field]="field" [form]="form" *ngSwitchCase="'label'" [state]="state"></dynamic-form-mat-label>
-	<dynamic-form-mat-autocomplete-field [field]="field" [form]="form" *ngSwitchCase="'autocomplete'" [state]="state"></dynamic-form-mat-autocomplete-field>
 	<dynamic-form-mat-datepicker-field [field]="field" [form]="form" *ngSwitchCase="'date'" [state]="state"></dynamic-form-mat-datepicker-field>
 	<dynamic-form-mat-datetimepicker-field [field]="field" [form]="form" *ngSwitchCase="'datetimepicker'" [state]="state"></dynamic-form-mat-datetimepicker-field>
 	<dynamic-form-mat-button-field [field]="field" [form]="form" *ngSwitchCase="'button'" [state]="state"></dynamic-form-mat-button-field>

@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Validators } from '@angular/forms';
 
 import { DynamicFieldClass } from '../../../interfaces/dynamicField.class';
 
@@ -11,8 +10,6 @@ import { DynamicFieldClass } from '../../../interfaces/dynamicField.class';
 })
 
 export class DynamicPasswordFieldNgzComponent extends DynamicFieldClass {
-	public Validators = Validators;
-
 	public type: string = 'password';
 
 	showPsw(flag: boolean) {

@@ -1,0 +1,31 @@
+<div [formGroup]="form" class="form__field-{{field.controlType}}" [ngClass]="{ field_invalid: isInvalid() }">
+	<span class="p-field p-fluid">
+		<label *ngIf="field.label" [for]="field.fieldName">
+			<span *ngIf="isRequiredPrime()" class="required">*</span>
+
+			{{ field.label }}
+		</label>
+
+		<p-autoComplete
+			[formControlName]="field.fieldName ?? ''"
+			[placeholder]="field.label"
+			[suggestions]="filteredOptions"
+			field="name"
+			[dropdown]="false"
+			(completeMethod)="filter($event)"
+			[inputId]="field.fieldName || ''">
+		</p-autoComplete>
+
+		<small class="form__error" *ngIf="isInvalid()">
+			<dynamic-form-error-all [errors]="field.control.errors" [fieldType]="field.controlType"></dynamic-form-error-all>
+		</small>
+	</span>
+
+	<label class="form-field_select" *ngIf="field.selectable">
+		<input type="checkbox"
+			   [ngModel]="field.selectable.isFieldSelected"
+			   [ngModelOptions]="{standalone: true}"
+			   (ngModelChange)="onSelectChange($event)"/>
+		<span></span>
+	</label>
+</div>

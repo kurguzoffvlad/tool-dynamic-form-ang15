@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Validators } from '@angular/forms';
 
 import { DynamicFieldClass } from '../../../interfaces/dynamicField.class';
 
@@ -9,7 +8,6 @@ import { DynamicFieldClass } from '../../../interfaces/dynamicField.class';
 	inputs: ['field', 'form', 'state']
 })
 export class DynamicNumberFieldNgzComponent extends DynamicFieldClass {
-	public Validators = Validators;
 	public readonly POSITIVE_INFINITY = Number.POSITIVE_INFINITY;
 	public readonly NEGATIVE_INFINITY = Number.NEGATIVE_INFINITY;
 }

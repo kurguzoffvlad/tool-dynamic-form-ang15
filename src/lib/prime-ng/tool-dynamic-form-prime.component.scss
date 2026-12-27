@@ -1,0 +1,8 @@
+:host {
+	.form__field {
+		margin-bottom: 5px!important;
+	}
+}
+
+::ng-deep .required { color: #f5222d; margin: 0 2px; }
+::ng-deep .form__error { color: #f5222d; font-size: 12px; }

@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Validators } from '@angular/forms';
 
 import { DynamicFieldClass } from '../../../interfaces/dynamicField.class';
 
@@ -9,5 +8,4 @@ import { DynamicFieldClass } from '../../../interfaces/dynamicField.class';
 	inputs: ['field', 'form', 'state']
 })
 export class DynamicEmailFieldNgzComponent extends DynamicFieldClass {
-	public Validators = Validators;
 }

@@ -1,6 +1,11 @@
 <nz-form-item>
 	<nz-form-control>
-		<button nz-button nzType="primary" type="button" [class]="field.classList ? field.classList.join(' ') : ''" (click)="field.onClick && field.onClick($event)">
+		<button
+			nz-button
+			nzType="primary"
+			type="button"
+			[class]="field.classList ? field.classList.join(' ') : ''"
+			(click)="field.onClick && field.onClick($event)">
 			{{ field.label }}
 		</button>
 	</nz-form-control>

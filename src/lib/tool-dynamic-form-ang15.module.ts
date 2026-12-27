@@ -60,6 +60,42 @@ import { DynamicDatepickerFieldNgzComponent } from "./ng-zorro/components/dynami
 import { DynamicFormButtonFieldNgzComponent } from "./ng-zorro/components/dynamic-form-button-field/dynamic-form-button-field-ngz.component";
 import { DynamicDatetimepickerFieldNgzComponent } from "./ng-zorro/components/dynamic-datetimepicker-field/dynamic-datetimepicker-field-ngz.component";
 
+import { AutoCompleteModule } from "primeng/autocomplete";
+import { InputNumberModule } from "primeng/inputnumber";
+import { PasswordModule } from "primeng/password";
+
+import { ToolDynamicFormPrimeComponent } from "./prime-ng/tool-dynamic-form-prime.component";
+import { DynamicAutocompleteFieldPrimeComponent } from "./prime-ng/components/dynamic-autocomplete-field/dynamic-autocomplete-field-prime.component";
+import { DynamicEmailFieldPrimeComponent } from "./prime-ng/components/dynamic-email-field/dynamic-email-field-prime.component";
+import { DynamicInputFieldPrimeComponent } from "./prime-ng/components/dynamic-input-field/dynamic-input-field-prime.component";
+import { DynamicTextareaFieldPrimeComponent } from "./prime-ng/components/dynamic-textarea-field/dynamic-textarea-field-prime.component";
+import { DynamicNumberFieldPrimeComponent } from "./prime-ng/components/dynamic-number-field/dynamic-number-field-prime.component";
+import { DynamicPasswordFieldPrimeComponent } from "./prime-ng/components/dynamic-password-field/dynamic-password-field-prime.component";
+import {
+	DynamicCheckboxFieldPrimeComponent
+} from "./prime-ng/components/dynamic-checkbox-field/dynamic-checkbox-field-prime.component";
+import { CheckboxModule } from "primeng/checkbox";
+import {
+	DynamicSelectFieldPrimeComponent
+} from "./prime-ng/components/dynamic-select-field/dynamic-select-field-prime.component";
+import { DropdownModule } from "primeng/dropdown";
+import {
+	DynamicRadioFieldPrimeComponent
+} from "./prime-ng/components/dynamic-radio-field/dynamic-radio-field-prime.component";
+import { RadioButtonModule } from "primeng/radiobutton";
+import { DynamicLabelPrimeComponent } from "./prime-ng/components/dynamic-label/dynamic-label-prime.component";
+import {
+	DynamicDatepickerFieldPrimeComponent
+} from "./prime-ng/components/dynamic-datepicker-field/dynamic-datepicker-field-prime.component";
+import { CalendarModule } from "primeng/calendar";
+import {
+	DynamicDatetimepickerFieldPrimeComponent
+} from "./prime-ng/components/dynamic-datetimepicker-field/dynamic-datetimepicker-field-prime.component";
+import {
+	DynamicButtonFieldPrimeComponent
+} from "./prime-ng/components/dynamic-button-field/dynamic-button-field-prime.component";
+
+
 @NgModule({
 	imports: [
 		CommonModule,             // Обязательно (включает NgClass, NgIf, NgFor)
@@ -83,6 +119,14 @@ import { DynamicDatetimepickerFieldNgzComponent } from "./ng-zorro/components/dy
 		NzDatePickerModule,
 		NzAutocompleteModule,
 		NzInputNumberModule,
+
+		AutoCompleteModule,
+		InputNumberModule,
+		PasswordModule,
+		CheckboxModule,
+		DropdownModule,
+		RadioButtonModule,
+		CalendarModule,
 	],
 	declarations: [
 		DynamicErrorAllComponent,
@@ -117,11 +161,27 @@ import { DynamicDatetimepickerFieldNgzComponent } from "./ng-zorro/components/dy
 		DynamicAutocompleteFieldNgzComponent,
 		DynamicDatepickerFieldNgzComponent,
 		DynamicFormButtonFieldNgzComponent,
-		DynamicDatetimepickerFieldNgzComponent
+		DynamicDatetimepickerFieldNgzComponent,
+
+		ToolDynamicFormPrimeComponent,
+		DynamicAutocompleteFieldPrimeComponent,
+		DynamicEmailFieldPrimeComponent,
+		DynamicInputFieldPrimeComponent,
+		DynamicTextareaFieldPrimeComponent,
+		DynamicNumberFieldPrimeComponent,
+		DynamicPasswordFieldPrimeComponent,
+		DynamicCheckboxFieldPrimeComponent,
+		DynamicSelectFieldPrimeComponent,
+		DynamicRadioFieldPrimeComponent,
+		DynamicLabelPrimeComponent,
+		DynamicDatepickerFieldPrimeComponent,
+		DynamicDatetimepickerFieldPrimeComponent,
+		DynamicButtonFieldPrimeComponent,
 	],
 	exports: [
 		ToolDynamicFormAng15Component,
 		ToolDynamicFormNgzComponent,
+		ToolDynamicFormPrimeComponent,
 		NumberFormatterDirective,
 	],
 	providers: [

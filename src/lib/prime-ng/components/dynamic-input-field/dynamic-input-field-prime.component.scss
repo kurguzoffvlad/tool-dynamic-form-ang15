@@ -1,0 +1,16 @@
+@import '../../styles/field';
+
+:host {
+	display: block;
+
+	.p-field {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+	}
+
+	input.p-inputtext {
+		width: 100%;
+		box-sizing: border-box;
+	}
+}
