@@ -1,19 +1,17 @@
-<div [formGroup]="form" class="datetime-wrapper" style="position: relative;">
-	<label class="inner-label" *ngIf="field?.label">{{ field.label }}</label>
+<mat-form-field appearance="fill" class="full-width">
+	<mat-label *ngIf="field?.label">{{ field.label }}</mat-label>
 
-	<mat-form-field appearance="fill" class="full-width">
-		<div class="flex-row">
-			<input matInput [matDatepicker]="picker"
-				   [formControlName]="field!.fieldName!"
-				   (dateChange)="syncValue()"
-				   class="date-input">
+	<input matInput
+		   [matDatepicker]="picker"
+		   [formControl]="dateCtrl">
 
-			<mat-select [value]="time" (selectionChange)="onTimeChange($event.value)" class="time-select">
-				<mat-option *ngFor="let t of timeOptions" [value]="t">{{ t }}</mat-option>
-			</mat-select>
-		</div>
+	<mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+	<mat-datepicker #picker></mat-datepicker>
 
-		<mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-		<mat-datepicker #picker></mat-datepicker>
-	</mat-form-field>
-</div>
+	<mat-select matSuffix
+				class="time-select"
+				[formControl]="timeCtrl"
+				panelClass="time-select-panel">
+		<mat-option *ngFor="let t of timeOptions" [value]="t">{{ t }}</mat-option>
+	</mat-select>
+</mat-form-field>

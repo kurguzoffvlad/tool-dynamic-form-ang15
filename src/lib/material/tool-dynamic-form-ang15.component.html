@@ -1,7 +1,7 @@
 <div *ngFor="let field of fields"
 	[ngSwitch]="field.controlType"
-	class="form__field {{field.classList ? field.classList.join(' ') : ''}}"
->
+	class="form__field {{field.classList ? field.classList.join(' ') : ''}}">
+
 	<dynamic-form-group-all [group]="$any(field)" [form]="form" *ngSwitchCase="'group'" [state]="state">
 		<ng-template #renderFields let-fields let-f="form">
 			<dynamic-form-mat [form]="f" [fields]="fields" [state]="state"></dynamic-form-mat>
