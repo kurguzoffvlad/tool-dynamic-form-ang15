@@ -6,7 +6,8 @@
 			formControlName="{{field.fieldName}}"
 			[maxlength]="field.maxLength ?? null"
 			[matAutocomplete]="auto"
-			(focus)="onFocus()"
+			#autoTrigger="matAutocompleteTrigger"
+			(focus)="onFocus(autoTrigger)"
 			id="{{field.fieldName}}">
 
 		<mat-autocomplete #auto="matAutocomplete">
@@ -15,7 +16,6 @@
 			</mat-option>
 		</mat-autocomplete>
 
-		<!--<mat-hint *ngIf="field.maxLength" align="end">{{field.control.value.length}} / {{field.maxLength}}</mat-hint>-->
 		<mat-error *ngIf="isInvalid()">
 			<dynamic-form-error-all [errors]="field.control.errors" [fieldType]="field.controlType"></dynamic-form-error-all>
 		</mat-error>
@@ -23,9 +23,9 @@
 
 	<label class="form-field_select" *ngIf="field.selectable">
 		<input type="checkbox"
-			   [ngModel]="field.selectable.isFieldSelected"
-			   [ngModelOptions]="{standalone: true}"
-			   (ngModelChange)="onSelectChange($event)"/>
+			[ngModel]="field.selectable.isFieldSelected"
+			[ngModelOptions]="{standalone: true}"
+			(ngModelChange)="onSelectChange($event)"/>
 		<span></span>
 	</label>
 </div>

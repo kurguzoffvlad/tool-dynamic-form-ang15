@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { MatAutocompleteTrigger } from '@angular/material/autocomplete';
 
 import { Observable, Subject, merge } from 'rxjs';
 import { startWith, map } from 'rxjs/operators';
@@ -29,15 +30,18 @@ export class DynamicAutocompleteFieldComponent extends DynamicFieldClass impleme
 	}
 
 	filter(val: string | null): { value: any; name: any }[] {
-		if (val && val.length > 2) {
-			return this.field.options?.filter(option =>
-				option.name.toLowerCase().indexOf(val.toLowerCase()) !== -1) || [];
+		const options = this.field.options ?? [];
+		if (!val || val.length <= 2) {
+			return options; // показываем все опции при пустом/коротком значении
 		}
-		return [];
+		const lower = val.toLowerCase();
+		return options.filter(option =>
+			option.name.toLowerCase().indexOf(lower) !== -1);
 	}
 
-	onFocus(): void {
+	onFocus(trigger?: MatAutocompleteTrigger): void {
 		this.focus$.next(this.field.control.value);
+		trigger?.openPanel();
 	}
 
 	ngOnDestroy(): void {
