@@ -1,0 +1,29 @@
+<div [formGroup]="form" [ngClass]="{ field_invalid: isInvalid() }">
+	<nz-form-item>
+		<nz-form-label [nzRequired]="field.control.hasValidator(Validators.required)">{{ field.label }}</nz-form-label>
+
+		<nz-form-control>
+			<input
+				nz-input
+				[formControlName]="field.fieldName!"
+				[placeholder]="field.placeholder ?? ''"
+				[nzAutocomplete]="auto" />
+
+			<nz-autocomplete #auto>
+				<nz-auto-option
+					*ngFor="let opt of field.options"
+					[nzValue]="opt.value"
+					[nzLabel]="opt.name">
+					{{ opt.name }}
+				</nz-auto-option>
+			</nz-autocomplete>
+
+		</nz-form-control>
+	</nz-form-item>
+
+	<dynamic-form-error-all
+		*ngIf="isInvalid()"
+		[errors]="field.control.errors"
+		[fieldType]="field.controlType">
+	</dynamic-form-error-all>
+</div>

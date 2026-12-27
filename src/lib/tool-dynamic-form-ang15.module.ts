@@ -17,6 +17,7 @@ import { MatButtonModule } from "@angular/material/button";
 
 import { NzFormModule } from "ng-zorro-antd/form";
 import { NzInputModule } from "ng-zorro-antd/input";
+import { NzInputNumberModule } from "ng-zorro-antd/input-number";
 import { NzSelectModule } from "ng-zorro-antd/select";
 import { NzCheckboxModule } from "ng-zorro-antd/checkbox";
 import { NzRadioModule } from "ng-zorro-antd/radio";
@@ -46,6 +47,18 @@ import { DynamicFormMatButtonFieldComponent } from './material/components/dynami
 
 import { ToolDynamicFormNgzComponent } from "./ng-zorro/tool-dynamic-form-ngz.component";
 import { DynamicEmailFieldNgzComponent } from "./ng-zorro/components/dynamic-email-field/dynamic-email-field.component";
+import { DynamicInputFieldNgzComponent } from "./ng-zorro/components/dynamic-input-field/dynamic-input-field-ngz.component";
+import { DynamicTextareaFieldNgzComponent } from "./ng-zorro/components/dynamic-textarea-field/dynamic-textarea-field-ngz.component";
+import { DynamicNumberFieldNgzComponent } from "./ng-zorro/components/dynamic-number-field/dynamic-number-field-ngz.component";
+import { DynamicPasswordFieldNgzComponent } from "./ng-zorro/components/dynamic-password-field/dynamic-password-field-ngz.component";
+import { DynamicCheckboxFieldNgzComponent } from "./ng-zorro/components/dynamic-checkbox-field/dynamic-checkbox-field-ngz.component";
+import { DynamicSelectFieldNgzComponent } from "./ng-zorro/components/dynamic-select-field/dynamic-select-field-ngz.component";
+import { DynamicRadioFieldNgzComponent } from "./ng-zorro/components/dynamic-radio-field/dynamic-radio-field-ngz.component";
+import { DynamicLabelNgzComponent } from "./ng-zorro/components/dynamic-label/dynamic-label-ngz.component";
+import { DynamicAutocompleteFieldNgzComponent } from "./ng-zorro/components/dynamic-autocomplete-field/dynamic-autocomplete-field-ngz.component";
+import { DynamicDatepickerFieldNgzComponent } from "./ng-zorro/components/dynamic-datepicker-field/dynamic-datepicker-field-ngz.component";
+import { DynamicFormButtonFieldNgzComponent } from "./ng-zorro/components/dynamic-form-button-field/dynamic-form-button-field-ngz.component";
+import { DynamicDatetimepickerFieldNgzComponent } from "./ng-zorro/components/dynamic-datetimepicker-field/dynamic-datetimepicker-field-ngz.component";
 
 @NgModule({
 	imports: [
@@ -69,6 +82,7 @@ import { DynamicEmailFieldNgzComponent } from "./ng-zorro/components/dynamic-ema
 		NzButtonModule,
 		NzDatePickerModule,
 		NzAutocompleteModule,
+		NzInputNumberModule,
 	],
 	declarations: [
 		DynamicErrorAllComponent,
@@ -92,6 +106,18 @@ import { DynamicEmailFieldNgzComponent } from "./ng-zorro/components/dynamic-ema
 
 		ToolDynamicFormNgzComponent,
 		DynamicEmailFieldNgzComponent,
+		DynamicInputFieldNgzComponent,
+		DynamicTextareaFieldNgzComponent,
+		DynamicNumberFieldNgzComponent,
+		DynamicPasswordFieldNgzComponent,
+		DynamicCheckboxFieldNgzComponent,
+		DynamicSelectFieldNgzComponent,
+		DynamicRadioFieldNgzComponent,
+		DynamicLabelNgzComponent,
+		DynamicAutocompleteFieldNgzComponent,
+		DynamicDatepickerFieldNgzComponent,
+		DynamicFormButtonFieldNgzComponent,
+		DynamicDatetimepickerFieldNgzComponent
 	],
 	exports: [
 		ToolDynamicFormAng15Component,
